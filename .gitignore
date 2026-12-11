@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Production
+build/
+dist/
+
+# Testing
+coverage/
+artifacts/
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+
+# Environment variables
+.env*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# Deployment
+.vercel/
+
+# Debug logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local IDE settings
+.vscode/
+.idea/
