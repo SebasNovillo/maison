@@ -33,20 +33,14 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
       await page.keyboard.press("Escape");
       await expect(trigger).toBeFocused();
-      await trigger.click();
-      await page.locator("#navigation a").first().click();
-    } else {
-      await page.locator("header nav a").first().click();
     }
-    async function landed(id:string) {
-      await expect.poll(() => page.locator(id).evaluate(el => Math.abs(el.getBoundingClientRect().top - 76))).toBeLessThan(2);
-      await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
-    }
-    await landed("#story");
-    await page.locator("#story a").click();
-    await landed("#experience");
-    await page.locator("#experience a").click();
-    await landed("#menus");
+    await page.locator(".hero .scroll").click();
+    await expect.poll(() => page.locator("#story").evaluate(el => Math.abs(el.getBoundingClientRect().top - 76))).toBeLessThan(2);
+    await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
+    await expect(page.locator("header")).toHaveCSS("background-color","rgb(20, 20, 18)");
+    await expect(page.locator("header nav [aria-current]")).toHaveCount(0);
+    await page.locator("#experience").scrollIntoViewIfNeeded();
+    await page.locator("#menus").scrollIntoViewIfNeeded();
     await page.locator("summary").click();
     await expect(page.getByText(/Blanc de Blancs/)).toBeVisible();
     await page.locator("summary").click();
@@ -62,5 +56,3 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     expect(errors).toEqual([]);
   });
 }
-
-

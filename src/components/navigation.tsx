@@ -1,17 +1,34 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 const links = [
-  ["Our Story", "#story"], ["Menus", "#menus"],
-  ["The Experience", "#experience"], ["Gallery", "#gallery"],
+  ["Our Story", "/about"], ["The Experience", "/experience"],
+  ["Menus", "/menus"], ["Gallery", "/gallery"],
 ];
+const mobileLinks = [["Home", "/"], ...links];
 
-export function Links({ onSelect, active }: { onSelect?: () => void; active?: string }) {
-  return links.map(([label, href]) =>
-    <a key={href} aria-current={active === href ? "location" : undefined} href={href} onClick={onSelect}>{label}</a>);
+// A link to the current page can retain the previous scroll position.
+function returnToTop() {
+  if (window.location.pathname === "/") window.scrollTo({ top:0, behavior:"instant" });
+}
+
+export function Wordmark() {
+  return <Link href="/" className="wordmark" aria-label="Maison home" onNavigate={returnToTop}>Maison</Link>;
+}
+
+export function Links({ mobile = false, onSelect }: { mobile?: boolean; onSelect?: () => void }) {
+  const pathname = usePathname();
+  return (mobile ? mobileLinks : links).map(([label, href]) =>
+    <Link key={href} aria-current={pathname === href ? "page" : undefined}
+      href={href} onNavigate={() => {
+        onSelect?.();
+        if (href === "/") returnToTop();
+      }}>{label}</Link>);
 }
 
 export function Reserve({ compact = false }) {
@@ -23,55 +40,53 @@ export function Reserve({ compact = false }) {
 
 export function Header() {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState("");
+  const pathname = usePathname();
+  const home = pathname === "/";
   const menu = useRef<HTMLDialogElement>(null);
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector(".hero")!;
-    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    menu.current?.close();
+    const hero = home ? document.querySelector(".hero") : null;
     const update = () => {
-      const solid = hero.getBoundingClientRect().bottom <= 77;
-      setSolid(solid);
-      const current = solid && sections.find(section => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 100 && rect.bottom > 100;
-      });
-      setActive(current ? "#" + current.id : "");
+      setSolid(!hero || hero.getBoundingClientRect().bottom <= 77);
       if (window.innerWidth >= 960 && menu.current?.open) menu.current.close();
     };
     update();
-    window.addEventListener("scroll", update);
+    if (hero) window.addEventListener("scroll", update);
     window.addEventListener("resize", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [home, pathname]);
   function close() { menu.current?.close(); }
-  return <header className={solid ? "solid" : ""}>
-    <a href="#home" className="wordmark">Maison</a>
-    <nav aria-label="Primary"><Links active={active} /></nav>
-    <Reserve compact />
-    <button className="toggle" aria-label="Open navigation" aria-expanded={open}
-      aria-controls="navigation" onClick={() => { menu.current?.showModal(); setOpen(true); }}>
-      <span /><span />
-    </button>
-    <dialog ref={menu} id="navigation" aria-label="Navigation" data-lenis-prevent onClose={() => setOpen(false)}>
-      <button className="toggle" aria-label="Close navigation" onClick={close}>
-        {[45,-45].map(angle => <motion.span key={angle} animate={{rotate: open ? angle : 0}}
-          transition={{duration:reduce ? 0 : .3}} />)}
+  return <>
+    <a className="skip" href={home ? "#story" : "#content"}>{home ? "Skip to our story" : "Skip to content"}</a>
+    <header className={!home || solid ? "solid" : ""}>
+      <Wordmark />
+      <nav aria-label="Primary"><Links /></nav>
+      <Reserve compact />
+      <button className="toggle" aria-label="Open navigation" aria-expanded={open}
+        aria-controls="navigation" onClick={() => { menu.current?.showModal(); setOpen(true); }}>
+        <span /><span />
       </button>
-      {open && <nav aria-label="Mobile">
-        <p className="label">Maison · Chicago</p>
-        <Links active={active} onSelect={close} />
-        <button className="action" aria-haspopup="dialog" onClick={() => {
-          close();
-          document.querySelector<HTMLDialogElement>("#booking")?.showModal();
-        }}>Reserve a Table <ArrowUpRight size={17} /></button>
-      </nav>}
-    </dialog>
-  </header>;
+      <dialog ref={menu} id="navigation" aria-label="Navigation" data-lenis-prevent onClose={() => setOpen(false)}>
+        <button className="toggle" aria-label="Close navigation" onClick={close}>
+          {[45,-45].map(angle => <motion.span key={angle} animate={{rotate: open ? angle : 0}}
+            transition={{duration:reduce ? 0 : .3}} />)}
+        </button>
+        {open && <nav aria-label="Mobile">
+          <p className="label">Maison · Chicago</p>
+          <Links mobile onSelect={close} />
+          <button className="action" aria-haspopup="dialog" onClick={() => {
+            close();
+            document.querySelector<HTMLDialogElement>("#booking")?.showModal();
+          }}>Reserve a Table <ArrowUpRight size={17} /></button>
+        </nav>}
+      </dialog>
+    </header>
+  </>;
 }
 
 export function Booking() {

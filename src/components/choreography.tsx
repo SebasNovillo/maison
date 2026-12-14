@@ -7,11 +7,11 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function Choreography() {
+export function SmoothScroll() {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ anchors: true, lerp: 0.13 });
+      const lenis = new Lenis({ anchors: true, stopInertiaOnNavigate: true, lerp: 0.13 });
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -27,6 +27,22 @@ export function Choreography() {
       });
       document.querySelectorAll("dialog").forEach(d => lock.observe(d, { attributes:true, attributeFilter:["open"] }));
 
+      return () => {
+        document.removeEventListener("click", syncAnchor, true);
+        lock.disconnect();
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
+    });
+    return () => media.revert();
+  }, []);
+  return null;
+}
+
+export function Choreography() {
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       const entrance = gsap.timeline({ defaults:{
         duration:.85, ease:"power3.out", clearProps:"opacity,transform"
       }});
@@ -46,15 +62,8 @@ export function Choreography() {
           scrollTrigger:{trigger:el, start:"top 94%", once:true},
         });
       });
-      return () => {
-        document.removeEventListener("click", syncAnchor, true);
-        lock.disconnect();
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-      };
     });
     return () => media.revert();
   }, []);
   return null;
 }
-

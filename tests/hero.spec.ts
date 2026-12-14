@@ -54,8 +54,14 @@ test("Manual slides, rapid input, keyboard and wraparound", async ({page}) => {
 });
 
 test("Autoplay resets on navigation and respects pause and resume", async ({page}) => {
-  test.setTimeout(45000);
+  test.setTimeout(60000);
   await start(page);
+  await page.locator(".hero .text-link").click();
+  await expect(page).toHaveURL(url+"/menus");
+  await expect(page.locator("main h1")).toHaveText("Menus");
+  await page.locator("header .wordmark").click();
+  await expect(page).toHaveURL(url+"/");
+  await visibleSlide(page,0);
   await expect(page.locator(".count span")).toHaveText("02",{timeout:9000});
   await visibleSlide(page,1);
   await page.waitForTimeout(3200);
@@ -71,20 +77,17 @@ test("Autoplay resets on navigation and respects pause and resume", async ({page
   await visibleSlide(page,0);
 });
 
-test("Header appearance, active links, anchor offsets and reservations", async ({page}) => {
+test("Header appearance, scroll indicator and reservations", async ({page}) => {
   await start(page);
   const header = page.locator("header");
   const transparent = "rgba(0, 0, 0, 0)";
   await page.mouse.wheel(0,260);
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(180);
   await expect(header).toHaveCSS("background-color",transparent);
-  for (const id of ["story","menus","experience","gallery"]) {
-    const link = header.locator('nav a[href="#'+id+'"]');
-    await link.click();
-    await expect.poll(()=>page.locator("#"+id).evaluate(el=>Math.round(el.getBoundingClientRect().top))).toBe(76);
-    await expect(header).toHaveCSS("background-color","rgb(20, 20, 18)");
-    await expect(link).toHaveAttribute("aria-current","location");
-  }
+  await page.locator(".scroll").click();
+  await expect.poll(()=>page.locator("#story").evaluate(el=>Math.round(el.getBoundingClientRect().top))).toBe(76);
+  await expect(header).toHaveCSS("background-color","rgb(20, 20, 18)");
+  await expect(header.locator("nav [aria-current]")).toHaveCount(0);
   await header.locator(".wordmark").click();
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   await expect(header).toHaveCSS("background-color",transparent);
@@ -111,13 +114,19 @@ test.describe("Touch navigation",()=>{
     await page.keyboard.press("Escape");
     await expect(trigger).toBeFocused();
     await trigger.tap();
-    await page.locator('#navigation a[href="#menus"]').tap();
-    await expect.poll(()=>page.locator("#menus").evaluate(el=>Math.round(el.getBoundingClientRect().top))).toBe(76);
+    await page.locator('#navigation a[href="/menus"]').tap();
+    await expect(page).toHaveURL(url+"/menus");
+    await expect(page.locator("main h1")).toHaveText("Menus");
+    await expect(page.locator("#navigation")).not.toBeVisible();
+    await page.mouse.wheel(0,200);
+    await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(100);
+    await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
+    const position = await page.evaluate(()=>scrollY);
     await trigger.tap();
     await page.getByLabel("Close navigation").tap();
     await expect(trigger).toBeFocused();
     await expect(page.locator("html")).not.toHaveCSS("overflow",/hidden|clip/);
-    expect(await page.locator("#menus").evaluate(el=>Math.round(el.getBoundingClientRect().top))).toBe(76);
+    expect(await page.evaluate(()=>scrollY)).toBe(position);
   });
 
   test("Reduced motion disables autoplay and preserves touch and vertical scrolling",async ({page})=>{

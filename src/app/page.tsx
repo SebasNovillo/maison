@@ -1,6 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
-import { Booking, Header, Links, Reserve } from "../components/navigation";
+import { Reserve } from "../components/navigation";
 import { Photographs } from "../components/photographs";
 import { Choreography } from "../components/choreography";
 
@@ -18,8 +19,6 @@ function Photo({ file, alt }: { file:string; alt:string }) {
 
 export default function Home() {
   return <>
-    <a className="skip" href="#story">Skip to our story</a>
-    <Header />
     <main id="home">
       <Photographs>
         <div className="intro">
@@ -29,7 +28,7 @@ export default function Home() {
           <p className="tagline"><em>Where Tradition Meets Artistry.</em></p>
           <div className="actions">
             <Reserve />
-            <a className="text-link" href="#menus">Explore Menus <ArrowRight size={18} /></a>
+            <Link className="text-link" href="/menus">Explore Menus <ArrowRight size={18} /></Link>
           </div>
         </div>
         <span className="location label"><MapPin size={16} />Chicago, Illinois</span>
@@ -42,7 +41,7 @@ export default function Home() {
           <h2>A French table<br /><em>in Chicago.</em></h2>
           <p>Maison began with a Sunday ritual. A long lunch, a bottle passed from hand to hand, and one more place set at the table.</p>
           <p>In our Chicago kitchen, we bring that same generosity to the produce of the Great Lakes, drawing on the French techniques we grew up with.</p>
-          <a className="text-link" href="#experience">The Experience <ArrowRight /></a>
+          <Link className="text-link" href="/experience">The Experience <ArrowRight /></Link>
         </div>
       </section>
       <section id="experience" className="spread">
@@ -50,7 +49,7 @@ export default function Home() {
           <p className="label">The Experience</p>
           <h2>In the rhythm<br />of <em>the seasons.</em></h2>
           <p>Dinner unfolds in five courses. The first bite might be a warm gougère, the last a spoonful of pear sorbet. In between, the harvest sets the pace.</p>
-          <a className="text-link" href="#menus">Explore Menus <ArrowRight /></a>
+          <Link className="text-link" href="/menus">Explore Menus <ArrowRight /></Link>
         </div>
         <Photo file="fish" alt="Delicate fish course with vegetables and a tableside pour of sauce" />
       </section>
@@ -83,16 +82,6 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <footer>
-      <div className="foot-grid">
-        <div><a className="wordmark" href="#home">Maison</a><p>Chicago, Illinois</p></div>
-        <nav aria-label="Footer"><Links /></nav>
-        <div><p className="label">Dinner service</p>Tuesday – Saturday<br />5:30 pm – 10:00 pm</div>
-        <div><p className="label">Social</p><span>Instagram · Coming soon</span><br /><span>Facebook · Coming soon</span></div>
-      </div>
-      <div className="credits"><span>© {new Date().getFullYear()} Maison</span>Fictional restaurant · Portfolio project</div>
-    </footer>
-    <Booking />
     <Choreography />
   </>;
 }
