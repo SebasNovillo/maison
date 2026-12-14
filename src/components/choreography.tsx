@@ -27,7 +27,16 @@ export function Choreography() {
       });
       document.querySelectorAll("dialog").forEach(d => lock.observe(d, { attributes:true, attributeFilter:["open"] }));
 
-      gsap.from(".intro > *", { opacity:0, y:22, stagger:0.09, duration:0.85, ease:"power3.out", clearProps:"transform,opacity" });
+      const entrance = gsap.timeline({ defaults:{
+        duration:.85, ease:"power3.out", clearProps:"opacity,transform"
+      }});
+      entrance
+        .from(".scene", {opacity:.45, clearProps:"opacity"})
+        .from(".intro .sprig", {opacity:0, scale:.84}, .12)
+        .from(".intro h1", {opacity:0, y:22}, .26)
+        .from(".intro .descriptor, .intro .tagline", {opacity:0, y:12, stagger:.1}, .43)
+        .from(".intro .actions", {opacity:0, y:10}, .68)
+        .from(".hero .controls, .hero .location, .hero .scroll", {opacity:0, clearProps:"opacity"}, .82);
       gsap.to(".scene", { yPercent:13, ease:"none", scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true } });
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         const image = el.tagName === "FIGURE";

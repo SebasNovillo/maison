@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { motion, MotionConfig } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const links = [
   ["Our Story", "#story"], ["Menus", "#menus"],
   ["The Experience", "#experience"], ["Gallery", "#gallery"],
 ];
 
-export function Links({ onSelect }: { onSelect?: () => void }) {
+export function Links({ onSelect, active }: { onSelect?: () => void; active?: string }) {
   return links.map(([label, href]) =>
-    <a key={href} href={href} onClick={onSelect}>{label}</a>);
+    <a key={href} aria-current={active === href ? "location" : undefined} href={href} onClick={onSelect}>{label}</a>);
 }
 
 export function Reserve({ compact = false }) {
@@ -22,12 +22,22 @@ export function Reserve({ compact = false }) {
 }
 
 export function Header() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState("");
   const menu = useRef<HTMLDialogElement>(null);
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    const hero = document.querySelector(".hero")!;
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
     const update = () => {
-      setSolid(window.scrollY > 55);
+      const solid = hero.getBoundingClientRect().bottom <= 77;
+      setSolid(solid);
+      const current = solid && sections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= 100 && rect.bottom > 100;
+      });
+      setActive(current ? "#" + current.id : "");
       if (window.innerWidth >= 960 && menu.current?.open) menu.current.close();
     };
     update();
@@ -41,22 +51,25 @@ export function Header() {
   function close() { menu.current?.close(); }
   return <header className={solid ? "solid" : ""}>
     <a href="#home" className="wordmark">Maison</a>
-    <nav aria-label="Primary"><Links /></nav>
+    <nav aria-label="Primary"><Links active={active} /></nav>
     <Reserve compact />
     <button className="toggle" aria-label="Open navigation" aria-expanded={open}
       aria-controls="navigation" onClick={() => { menu.current?.showModal(); setOpen(true); }}>
       <span /><span />
     </button>
     <dialog ref={menu} id="navigation" aria-label="Navigation" data-lenis-prevent onClose={() => setOpen(false)}>
-      <MotionConfig reducedMotion="user">
-        <button className="toggle" aria-label="Close navigation" onClick={close}>
-          {[45,-45].map(angle => <motion.span key={angle} animate={{rotate: open ? angle : 0}} />)}
-        </button>
-        {open && <motion.nav aria-label="Mobile" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:0.4}}>
-          <Links onSelect={close} />
-          <a className="action" href="#reservations" onClick={close}>Reserve a Table</a>
-        </motion.nav>}
-      </MotionConfig>
+      <button className="toggle" aria-label="Close navigation" onClick={close}>
+        {[45,-45].map(angle => <motion.span key={angle} animate={{rotate: open ? angle : 0}}
+          transition={{duration:reduce ? 0 : .3}} />)}
+      </button>
+      {open && <nav aria-label="Mobile">
+        <p className="label">Maison · Chicago</p>
+        <Links active={active} onSelect={close} />
+        <button className="action" aria-haspopup="dialog" onClick={() => {
+          close();
+          document.querySelector<HTMLDialogElement>("#booking")?.showModal();
+        }}>Reserve a Table <ArrowUpRight size={17} /></button>
+      </nav>}
     </dialog>
   </header>;
 }

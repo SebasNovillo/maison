@@ -21,8 +21,7 @@ export default function Home() {
     <a className="skip" href="#story">Skip to our story</a>
     <Header />
     <main id="home">
-      <section className="hero" aria-label="Maison in Chicago">
-        <Photographs />
+      <Photographs>
         <div className="intro">
           <Sprig />
           <h1>Maison</h1>
@@ -35,7 +34,7 @@ export default function Home() {
         </div>
         <span className="location label"><MapPin size={16} />Chicago, Illinois</span>
         <a className="scroll label" href="#story">Scroll<ArrowDown size={20} /></a>
-      </section>
+      </Photographs>
       <section id="story" className="spread">
         <Photo file="table" alt="Linen, stemware and flowers at a table beside walnut shelves" />
         <div data-reveal>
