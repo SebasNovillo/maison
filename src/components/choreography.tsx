@@ -54,6 +54,19 @@ export function Choreography() {
         .from(".intro .actions", {opacity:0, y:10}, .68)
         .from(".hero .controls, .hero .location, .hero .scroll", {opacity:0, clearProps:"opacity"}, .82);
       gsap.to(".scene", { yPercent:13, ease:"none", scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true } });
+      gsap.timeline({
+        scrollTrigger:{trigger:"#story", start:"top 95%", once:true},
+        defaults:{duration:.8, ease:"power3.out"},
+      })
+        .set(".story-heading > *, .story-copy > *, .story-detail, .story-photos figcaption", {opacity:0, y:16})
+        .set(".story-room", {clipPath:"inset(0% 0% 100% 0%)"})
+        .to(".story-heading .label", {opacity:1, y:0})
+        .to(".story-room", {clipPath:"inset(0% 0% 0% 0%)", duration:1.15, clearProps:"clipPath"}, .1)
+        .to("#story-title", {opacity:1, y:0}, .26)
+        .to(".story-copy p", {opacity:1, y:0, stagger:.09}, .42)
+        .to(".story-detail, .story-photos figcaption", {opacity:1, y:0, stagger:.1}, .62)
+        .to(".story-copy .text-link", {opacity:1, y:0}, .86);
+
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         const image = el.tagName === "FIGURE";
         gsap.from(el, {
@@ -62,6 +75,14 @@ export function Choreography() {
           scrollTrigger:{trigger:el, start:"top 94%", once:true},
         });
       });
+    });
+    media.add("(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.timeline({
+        scrollTrigger:{trigger:"#story", start:"top bottom", end:"bottom top", scrub:true},
+        defaults:{ease:"none", scale:1.08},
+      })
+        .fromTo(".story-room img", {scale:1.08, yPercent:-3}, {yPercent:3})
+        .fromTo(".story-detail img", {scale:1.08, yPercent:3}, {yPercent:-3}, 0);
     });
     return () => media.revert();
   }, []);

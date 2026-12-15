@@ -86,11 +86,11 @@ test("Direct visits, refresh and reservation preview on each page",async ({page}
 test("Exploration links, footer and browser history", async ({page})=>{
   await page.goto(base);
   await page.locator("#story .text-link").click();
-  await destination(page,"/experience");
+  await destination(page,"/about");
   await page.locator('footer a[href="/gallery"]').click();
   await destination(page,"/gallery");
   await page.goBack();
-  await destination(page,"/experience");
+  await destination(page,"/about");
   await page.goForward();
   await destination(page,"/gallery");
   await page.locator("footer .wordmark").click();

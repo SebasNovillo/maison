@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { Reserve } from "../components/navigation";
 import { Photographs } from "../components/photographs";
 import { Choreography } from "../components/choreography";
+import { StoryLink } from "../components/story-link";
 
 function Sprig() {
   return <svg className="sprig" viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden>
@@ -34,14 +35,27 @@ export default function Home() {
         <span className="location label"><MapPin size={16} />Chicago, Illinois</span>
         <a className="scroll label" href="#story">Scroll<ArrowDown size={20} /></a>
       </Photographs>
-      <section id="story" className="spread">
-        <Photo file="table" alt="Linen, stemware and flowers at a table beside walnut shelves" />
-        <div data-reveal>
+      <section id="story" aria-labelledby="story-title">
+        <div className="story-heading">
           <p className="label">Our Story</p>
-          <h2>A French table<br /><em>in Chicago.</em></h2>
+          <h2 id="story-title">A French table<br /><em>in Chicago.</em></h2>
+        </div>
+        <figure className="story-photos">
+          <div className="story-room">
+            <Image src="/images/table.webp" alt="Linen, stemware and flowers at a table beside walnut shelves"
+              fill sizes="(max-width: 700px) 73vw, 35vw" />
+          </div>
+          <div className="story-detail">
+            {/* Guillaume de Germain, https://unsplash.com/photos/f6QoaTtdyGw · https://unsplash.com/license */}
+            <Image src="/images/sunday-table.webp" alt="Lemons and crystal glasses on sunlit white linen"
+              fill sizes="(max-width: 700px) 51vw, 23vw" />
+          </div>
+          <figcaption>Sunday lunch</figcaption>
+        </figure>
+        <div className="story-copy">
           <p>Maison began with a Sunday ritual. A long lunch, a bottle passed from hand to hand, and one more place set at the table.</p>
           <p>In our Chicago kitchen, we bring that same generosity to the produce of the Great Lakes, drawing on the French techniques we grew up with.</p>
-          <Link className="text-link" href="/experience">The Experience <ArrowRight /></Link>
+          <StoryLink />
         </div>
       </section>
       <section id="experience" className="spread">
