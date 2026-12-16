@@ -97,7 +97,7 @@ test("Exploration links, footer and browser history", async ({page})=>{
   await destination(page,"/");
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   await page.locator("#experience .text-link").click();
-  await destination(page,"/menus");
+  await destination(page,"/experience");
 });
 
 test.describe("Small mobile menu",()=>{

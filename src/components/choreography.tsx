@@ -67,6 +67,17 @@ export function Choreography() {
         .to(".story-detail, .story-photos figcaption", {opacity:1, y:0, stagger:.1}, .62)
         .to(".story-copy .text-link", {opacity:1, y:0}, .86);
 
+      gsap.timeline({
+        scrollTrigger:{trigger:"#experience", start:"top 94%", once:true},
+        defaults:{duration:.85, ease:"power3.out", clearProps:"opacity,transform"},
+      })
+        .from("#experience-label", {opacity:.3, y:12})
+        .from("#experience h2", {opacity:.3, y:18}, .1)
+        .from(".stage-tabs", {opacity:.4, y:12}, .22)
+        .from(".stage-copy", {opacity:.4, y:12}, .32)
+        .from(".stage-photos", {clipPath:"inset(0 0 18% 0)", duration:1.1, clearProps:"clipPath"}, .14)
+        .from("#experience .text-link", {opacity:.4, y:8}, .44);
+
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         const image = el.tagName === "FIGURE";
         gsap.from(el, {
@@ -77,6 +88,10 @@ export function Choreography() {
       });
     });
     media.add("(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".stage-track", {scale:1.07, yPercent:-3}, {
+        yPercent:3, ease:"none",
+        scrollTrigger:{trigger:"#experience", start:"top bottom", end:"bottom top", scrub:true},
+      });
       gsap.timeline({
         scrollTrigger:{trigger:"#story", start:"top bottom", end:"bottom top", scrub:true},
         defaults:{ease:"none", scale:1.08},

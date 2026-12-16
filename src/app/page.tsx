@@ -5,6 +5,7 @@ import { Reserve } from "../components/navigation";
 import { Photographs } from "../components/photographs";
 import { Choreography } from "../components/choreography";
 import { StoryLink } from "../components/story-link";
+import { Experience } from "../components/experience";
 
 function Sprig() {
   return <svg className="sprig" viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden>
@@ -58,15 +59,7 @@ export default function Home() {
           <StoryLink />
         </div>
       </section>
-      <section id="experience" className="spread">
-        <div data-reveal>
-          <p className="label">The Experience</p>
-          <h2>In the rhythm<br />of <em>the seasons.</em></h2>
-          <p>Dinner unfolds in five courses. The first bite might be a warm gougère, the last a spoonful of pear sorbet. In between, the harvest sets the pace.</p>
-          <Link className="text-link" href="/menus">Explore Menus <ArrowRight /></Link>
-        </div>
-        <Photo file="fish" alt="Delicate fish course with vegetables and a tableside pour of sauce" />
-      </section>
+      <Experience />
       <section id="menus">
         <p className="label">Menus</p>
         <h2>The <em>tasting menu</em></h2>

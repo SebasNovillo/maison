@@ -10,13 +10,7 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await page.emulateMedia({reducedMotion: width === 375 ? "reduce" : "no-preference"});
     await page.goto(base);
     await expect(page.locator("h1")).toHaveText("Maison");
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      await Promise.all(Array.from(document.images, img => {
-        img.loading = "eager";
-        return img.decode();
-      }));
-    });
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("h1")).toHaveCSS("opacity","1");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const button = (name:string) => page.getByRole("button",{name, exact:true});
@@ -40,6 +34,7 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await expect(page.locator("header")).toHaveCSS("background-color","rgb(20, 20, 18)");
     await expect(page.locator("header nav [aria-current]")).toHaveCount(0);
     await page.locator("#experience").scrollIntoViewIfNeeded();
+    await expect(page.getByRole("tab",{selected:true})).toContainText("Harvest");
     await page.locator("#menus").scrollIntoViewIfNeeded();
     await page.locator("summary").click();
     await expect(page.getByText(/Blanc de Blancs/)).toBeVisible();
@@ -52,6 +47,8 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await page.locator("footer .wordmark").click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.locator("#reservations > div")).toHaveCSS("opacity","1");
+    // Decode the photographs after scrolling through the page, without changing React's loading attributes.
+    await page.evaluate(() => Promise.all(Array.from(document.images, img => img.decode())));
     await page.screenshot({path:`artifacts/maison-${width}.png`,fullPage:true});
     expect(errors).toEqual([]);
   });
