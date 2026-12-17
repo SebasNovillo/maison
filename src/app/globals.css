@@ -182,16 +182,75 @@ figure { position:relative; aspect-ratio:4/5 }
 #menus .label { color:#76592f }
 h2 { font:400 clamp(52px,5.45vw,116px)/1 var(--font-serif); letter-spacing:-.04em; margin:26px 0 34px }
 h2 em { color:var(--color-walnut) }
-#menus p:not(.label) { max-width:46ch; font-size:clamp(15px,1.1vw,20px); line-height:1.9; margin-bottom:1.2em }
 #reservations em,footer .label { color:#dec699 }
 #menus,#reservations { text-align:center; padding:var(--space) var(--edge) }
-#menus p { margin-inline:auto }
-#menus ol,#menus details { max-width:740px; margin:auto }
-#menus ol { margin-top:42px }
-#menus li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:20px; border-top:var(--rule); font-size:15px }
-#menus li span,summary { font:400 32px/1.1 var(--font-serif) }
-summary { padding-block:24px; border-top:var(--rule); font-style:italic }
-summary::marker { font-size:16px }
+/* Tasting menu */
+#menus { --bronze:#85612f; --row:clamp(65px,5.9vw,98px) }
+#menus > .label { display:flex; align-items:center; justify-content:center; gap:18px }
+#menus > .label::before,#menus > .label::after { content:""; width:46px; border-top:1px solid var(--color-gold) }
+#menu-title { margin:20px 0 15px; font-size:clamp(42px,5.45vw,106px) }
+#menu-title + p { color:var(--color-walnut); font-size:clamp(14px,1.1vw,18px) }
+.tasting {
+  display:grid; grid-template-columns:1.12fr 1fr; align-items:start; gap:7vw;
+  max-width:1340px; margin:clamp(40px,4vw,74px) auto 0; text-align:left
+}
+.tasting figure { aspect-ratio:auto }
+.dish-frame { position:relative; height:calc(5 * var(--row)); overflow:hidden; background:#dfd5c5; pointer-events:none }
+.dish-track { position:absolute; inset:0 }
+.dish-track img { opacity:0 }
+.dish-track .dish-previous { opacity:1 }
+.dish-track .dish-current { opacity:1; z-index:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .dish-track:has(.dish-previous) .dish-current { animation:plate-in .72s ease-out }
+}
+@keyframes plate-in { from { opacity:0; transform:scale(1.035) } }
+.tasting figcaption { position:relative; margin-top:20px }
+.dish-caption { display:flex; align-items:baseline; gap:clamp(14px,2vw,36px) }
+.dish-caption .label { white-space:nowrap }
+.dish-caption h3 { font:italic 400 clamp(27px,2.3vw,42px)/1.1 var(--font-serif) }
+.dish-caption p,#wines p { font-size:clamp(13px,1vw,17px); line-height:1.7; margin-top:5px; color:var(--color-walnut) }
+.tasting small { display:block; font-size:11px; color:#716455; margin-top:6px }
+@media(min-width:1100px) { .tasting small { position:absolute; right:0; top:4px } }
+.menu-choices fieldset { min-width:0 }
+.menu-choices label,.pairings button {
+  position:relative; display:flex; align-items:center; width:100%; height:var(--row);
+  border-top:var(--rule); font:400 clamp(29px,2.75vw,50px)/1 var(--font-serif)
+}
+.menu-choices input { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; opacity:0; touch-action:manipulation }
+.menu-choices label:has(:focus-visible),.pairings button:focus-visible { outline:2px solid var(--bronze); outline-offset:2px }
+.menu-choices label > :not(input) { pointer-events:none }
+.menu-choices .label { width:14% }
+.course-name { transition:transform var(--ease),color var(--ease) }
+.menu-choices svg { margin-left:auto; color:var(--bronze); transition:transform var(--ease),opacity var(--ease) }
+.menu-choices label svg { opacity:0; transform:translateX(10px) }
+.menu-choices input:is(:checked,:focus-visible) ~ svg { opacity:1; transform:none }
+.menu-choices input:is(:checked,:focus-visible) ~ .course-name { color:var(--bronze); transform:translateX(6px) }
+.menu-choices input:checked ~ .course-name { font-style:italic }
+@media(hover:hover) {
+  .menu-choices label:hover .course-name { color:var(--bronze); transform:translateX(6px) }
+  .menu-choices label:hover input:not(:checked) ~ svg { opacity:.45; transform:translateX(4px) }
+}
+.pairings button { font-size:clamp(24px,2vw,38px); font-style:italic; color:var(--color-walnut) }
+.pairings button:hover { color:var(--bronze) }
+.pairings button[aria-expanded=true] svg { transform:rotate(45deg) }
+#wines { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .45s ease, opacity var(--ease) }
+#wines > div { overflow:hidden }
+#wines p { margin:0; max-width:42ch }
+#wines[aria-hidden=false] { grid-template-rows:1fr; opacity:1 }
+#menus .text-link { margin-top:clamp(32px,3vw,64px) }
+#menus .text-link::after { border-color:var(--color-gold); transform-origin:left; transition:transform var(--ease) }
+#menus .text-link:is(:hover,:focus-visible)::after { transform:scaleX(.84) }
+#menus .text-link:focus-visible svg { transform:translateX(5px) }
+@media(max-width:960px) { .tasting { gap:4vw } }
+@media(max-width:700px) {
+  #menus { --row:59px }
+  .tasting { grid-template-columns:1fr; gap:26px }
+  .dish-frame { height:auto; aspect-ratio:1.5 }
+  .tasting figcaption { margin-top:14px }
+  .dish-caption { justify-content:space-between }
+  .dish-caption .label { order:1 }
+  .menu-choices label { font-size:27px }
+}
 #gallery { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:4px }
 #gallery figure { aspect-ratio:auto; height:36vw }
 #reservations { background:var(--color-walnut); color:var(--color-ivory) }
@@ -272,7 +331,6 @@ dialog::backdrop { background:#100e0bcc }
   .count { position:absolute; bottom:48px; right:0; width:100%; justify-content:space-between; gap:8px; font-size:10px; margin:0 }
   .count i { flex:1 }
   .scene > div:first-child img { object-position:52% center }
-  #menus li { flex-direction:column; gap:6px; font-size:14px }
   #gallery { grid-template-columns:1fr 1fr }
   #gallery figure { height:60vw }
   #gallery figure:nth-child(2) { grid-column:1/-1; grid-row:1 }

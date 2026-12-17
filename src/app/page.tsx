@@ -5,6 +5,7 @@ import { Reserve } from "../components/navigation";
 import { Photographs } from "../components/photographs";
 import { Choreography } from "../components/choreography";
 import { StoryLink } from "../components/story-link";
+import { TastingMenu } from "../components/tasting-menu";
 import { Experience } from "../components/experience";
 
 function Sprig() {
@@ -60,20 +61,12 @@ export default function Home() {
         </div>
       </section>
       <Experience />
-      <section id="menus">
+      <section id="menus" aria-labelledby="menu-title">
         <p className="label">Menus</p>
-        <h2>The <em>tasting menu</em></h2>
+        <h2 id="menu-title">The <em>tasting menu</em></h2>
         <p>A sample evening at Maison</p>
-        <ol>{[
-          ["Gougère", "Comté, black pepper"],
-          ["Lake trout", "Leek, Champagne beurre blanc"],
-          ["Celeriac", "Hazelnut, brown butter"],
-          ["Duck breast", "Sour cherry, sauce poivrade"],
-          ["Poached pear", "Pear sorbet, almond tuile"],
-        ].map(([course, detail]) => <li key={course}><span>{course}</span>{detail}</li>)}</ol>
-        <details><summary>Wine pairings</summary>
-          <p>Champagne Blanc de Blancs · Chablis · Meursault · Volnay · Sauternes</p>
-        </details>
+        <TastingMenu />
+        <Link className="text-link" href="/menus">Discover our menus <ArrowRight size={18} /></Link>
       </section>
       <section id="gallery" aria-label="Gallery">
         <Photo file="kitchen" alt="Chef adding herbs with tweezers at the pass" />

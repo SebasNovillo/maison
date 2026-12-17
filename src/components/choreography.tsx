@@ -78,6 +78,11 @@ export function Choreography() {
         .from(".stage-photos", {clipPath:"inset(0 0 18% 0)", duration:1.1, clearProps:"clipPath"}, .14)
         .from("#experience .text-link", {opacity:.4, y:8}, .44);
 
+      gsap.from("#menus > .label, #menu-title, #menu-title + p, .tasting figure, .menu-choices fieldset, .pairings, #menus .text-link", {
+        scrollTrigger:{trigger:"#menus", start:"top 90%", once:true},
+        opacity:.4, y:16, duration:.8, stagger:.09, ease:"power3.out", clearProps:"opacity,transform",
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         const image = el.tagName === "FIGURE";
         gsap.from(el, {
@@ -88,6 +93,10 @@ export function Choreography() {
       });
     });
     media.add("(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".dish-track", {scale:1.05, yPercent:-2}, {
+        yPercent:2, ease:"none",
+        scrollTrigger:{trigger:".dish-frame", start:"top bottom", end:"bottom top", scrub:true},
+      });
       gsap.fromTo(".stage-track", {scale:1.07, yPercent:-3}, {
         yPercent:3, ease:"none",
         scrollTrigger:{trigger:"#experience", start:"top bottom", end:"bottom top", scrub:true},

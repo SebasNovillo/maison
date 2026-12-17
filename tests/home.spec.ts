@@ -36,9 +36,9 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await page.locator("#experience").scrollIntoViewIfNeeded();
     await expect(page.getByRole("tab",{selected:true})).toContainText("Harvest");
     await page.locator("#menus").scrollIntoViewIfNeeded();
-    await page.locator("summary").click();
+    await button("Wine pairings").click();
     await expect(page.getByText(/Blanc de Blancs/)).toBeVisible();
-    await page.locator("summary").click();
+    await button("Wine pairings").click();
     await page.locator("#reservations button").click();
     await button("Preview reservation").click();
     await expect(page.locator("output")).toContainText("Sample seating");
