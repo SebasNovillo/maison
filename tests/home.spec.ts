@@ -39,6 +39,8 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await button("Wine pairings").click();
     await expect(page.getByText(/Blanc de Blancs/)).toBeVisible();
     await button("Wine pairings").click();
+    await page.locator(".gallery-window").scrollIntoViewIfNeeded();
+    await expect(page.locator(".gallery-track [aria-current]")).toContainText("Afternoon light");
     await page.locator("#reservations button").click();
     await button("Preview reservation").click();
     await expect(page.locator("output")).toContainText("Sample seating");
@@ -47,8 +49,10 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await page.locator("footer .wordmark").click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.locator("#reservations > div")).toHaveCSS("opacity","1");
-    // Decode the photographs after scrolling through the page, without changing React's loading attributes.
-    await page.evaluate(() => Promise.all(Array.from(document.images, img => img.decode())));
+    // Offscreen slides stay lazy. The gallery test brings each one into view and decodes it.
+    await page.evaluate(() => Promise.all(Array.from(document.images)
+      .filter(img => !img.closest(".gallery-track") || img.getBoundingClientRect().left < innerWidth)
+      .map(img => img.decode())));
     await page.screenshot({path:`artifacts/maison-${width}.png`,fullPage:true});
     expect(errors).toEqual([]);
   });

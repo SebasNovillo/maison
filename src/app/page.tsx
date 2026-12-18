@@ -6,6 +6,7 @@ import { Photographs } from "../components/photographs";
 import { Choreography } from "../components/choreography";
 import { StoryLink } from "../components/story-link";
 import { TastingMenu } from "../components/tasting-menu";
+import { Gallery } from "../components/gallery";
 import { Experience } from "../components/experience";
 
 function Sprig() {
@@ -14,10 +15,6 @@ function Sprig() {
     <path id="leaf" d="M29 30Q11 30 7 12Q22 12 29 30ZM36 41Q20 32 29 16Q37 24 36 41ZM39 51Q21 52 13 37Q28 36 39 51Z"/>
     <use href="#leaf" transform="translate(80) scale(-1 1)" />
   </svg>;
-}
-
-function Photo({ file, alt }: { file:string; alt:string }) {
-  return <figure data-reveal><Image src={`/images/${file}.webp`} alt={alt} fill sizes="(max-width: 700px) 90vw, 46vw" /></figure>;
 }
 
 export default function Home() {
@@ -68,11 +65,7 @@ export default function Home() {
         <TastingMenu />
         <Link className="text-link" href="/menus">Discover our menus <ArrowRight size={18} /></Link>
       </section>
-      <section id="gallery" aria-label="Gallery">
-        <Photo file="kitchen" alt="Chef adding herbs with tweezers at the pass" />
-        <Photo file="sauce" alt="Steak and fondant potato finished with jus" />
-        <Photo file="wine" alt="Pouring a glass of red wine" />
-      </section>
+      <Gallery />
       <section id="reservations">
         <div data-reveal>
           <p className="label">Reservations</p>
