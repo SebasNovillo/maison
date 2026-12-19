@@ -83,6 +83,11 @@ export function Choreography() {
         opacity:.4, y:16, duration:.8, stagger:.09, ease:"power3.out", clearProps:"opacity,transform",
       });
 
+      gsap.from(".invitation > *", {
+        scrollTrigger:{trigger:"#reservations", start:"top 85%", once:true},
+        opacity:.45, y:14, duration:.8, stagger:.11, ease:"power3.out", clearProps:"opacity,transform",
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         const image = el.tagName === "FIGURE";
         gsap.from(el, {
@@ -93,6 +98,10 @@ export function Choreography() {
       });
     });
     media.add("(min-width: 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(".dinner-room", {yPercent:-4}, {
+        yPercent:4, ease:"none",
+        scrollTrigger:{trigger:"#reservations", start:"top bottom", end:"clamp(bottom top)", scrub:true},
+      });
       gsap.fromTo(".dish-track", {scale:1.05, yPercent:-2}, {
         yPercent:2, ease:"none",
         scrollTrigger:{trigger:".dish-frame", start:"top bottom", end:"bottom top", scrub:true},

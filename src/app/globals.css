@@ -251,7 +251,52 @@ h2 em { color:var(--color-walnut) }
   .dish-caption .label { order:1 }
   .menu-choices label { font-size:27px }
 }
-#reservations { background:var(--color-walnut); color:var(--color-ivory) }
+/* Dinner invitation */
+#reservations {
+  position:relative; isolation:isolate; overflow:clip; background:var(--color-ink);
+  color:var(--color-ivory); padding-block:clamp(100px,9vw,166px)
+}
+.dinner-room,#reservations::before { position:absolute; inset:0; pointer-events:none }
+.dinner-room { z-index:-2 }
+.dinner-room img { object-position:50% 46% }
+#reservations::before {
+  content:""; z-index:-1;
+  background:
+    linear-gradient(to bottom,transparent 58%,var(--color-ink) 100%),
+    radial-gradient(ellipse at center,#100c09b8 0%,#130e0a96 35%,#110e0b33 78%)
+}
+.invitation .label {
+  display:flex; justify-content:center; align-items:center; gap:18px; letter-spacing:.25em; color:#efd7ab
+}
+.invitation .label::before,.invitation .label::after {
+  content:""; width:clamp(40px,4vw,78px); border-top:1px solid var(--color-gold)
+}
+#dinner-title { font-size:clamp(72px,7.6vw,152px); margin:28px 0 22px; line-height:.98 }
+#dinner-title + p { font-size:clamp(16px,1.25vw,22px) }
+.dinner-action { margin:clamp(32px,3vw,56px) 0 26px }
+.dinner-action .action {
+  min-height:58px; padding-inline:36px; gap:24px;
+  transition:background-color var(--ease),color var(--ease),transform 150ms ease
+}
+.dinner-action .action:is(:hover,:focus-visible) { color:#322116; background:#e1c89d }
+.dinner-action .action:focus-visible { outline:2px solid var(--color-ivory); outline-offset:6px }
+.dinner-action .action:active { transform:translateY(2px); background:var(--color-gold) }
+.dinner-action svg { transition:transform var(--ease) }
+.dinner-action .action:is(:hover,:focus-visible) svg { transform:translate(3px,-3px) }
+.dinner-service { font-size:clamp(14px,1vw,18px); letter-spacing:.035em }
+.dinner-service small { margin-top:8px; color:#e5dccf; font-size:clamp(13px,.9vw,16px); letter-spacing:.01em }
+@media(min-width:960px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .dinner-room { inset-block:-6% }
+}
+@media(max-width:700px) {
+  #reservations { padding-block:86px }
+  .dinner-room img { object-position:38% center }
+  #dinner-title { font-size:clamp(56px,16.5vw,80px); margin:26px 0 20px }
+  #dinner-title em { display:block }
+  #dinner-title + p { font-size:15px }
+  .dinner-action { margin:32px 0 24px }
+  .dinner-service { letter-spacing:.01em }
+}
 small { display:block; margin-top:18px; font-size:12px }
 footer { padding:76px var(--edge) 32px; background:var(--color-ink); color:var(--color-ivory); font-size:14px; line-height:2 }
 .foot-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:32px }

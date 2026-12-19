@@ -8,6 +8,7 @@ import { StoryLink } from "../components/story-link";
 import { TastingMenu } from "../components/tasting-menu";
 import { Gallery } from "../components/gallery";
 import { Experience } from "../components/experience";
+import dinner from "../../public/images/dinner.webp";
 
 function Sprig() {
   return <svg className="sprig" viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden>
@@ -66,12 +67,20 @@ export default function Home() {
         <Link className="text-link" href="/menus">Discover our menus <ArrowRight size={18} /></Link>
       </section>
       <Gallery />
-      <section id="reservations">
-        <div data-reveal>
+      <section id="reservations" aria-labelledby="dinner-title">
+        <span className="dinner-room" aria-hidden>
+          {/* Joseph Sung · https://unsplash.com/photos/4OcwZ7SwsJI · https://unsplash.com/license */}
+          <Image src={dinner} alt="" fill sizes="100vw" placeholder="blur" />
+        </span>
+        <div className="invitation">
           <p className="label">Reservations</p>
-          <h2>Join us <em>for dinner.</em></h2>
-          <Reserve />
-          <small>Demo only · No bookings are taken</small>
+          <h2 id="dinner-title">Join us <em>for dinner.</em></h2>
+          <p>An evening worth slowing down for.</p>
+          <div className="dinner-action"><Reserve /></div>
+          <div className="dinner-service">
+            <p>Tuesday – Saturday · 5:30–10:00 PM</p>
+            <small>Demo only · No bookings are taken</small>
+          </div>
         </div>
       </section>
     </main>
