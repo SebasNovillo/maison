@@ -1,3 +1,4 @@
+import { previewReservation } from "./preview-reservation";
 import { test, expect } from "@playwright/test";
 
 const base = process.env.MAISON_URL ?? "http://127.0.0.1:3000";
@@ -42,10 +43,11 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
     await page.locator(".gallery-window").scrollIntoViewIfNeeded();
     await expect(page.locator(".gallery-track [aria-current]")).toContainText("Afternoon light");
     await page.locator("#reservations button").click();
-    await button("Preview reservation").click();
-    await expect(page.locator("output")).toContainText("Sample seating");
+    await previewReservation(page);
     await page.keyboard.press("Escape");
     await expect(page.locator("#reservations button")).toBeFocused();
+    // The desktop-only photo is lazy on mobile. Wait for dismissal before decoding page images.
+    await expect(page.locator("#booking img")).toHaveCount(0);
     await page.locator("footer .wordmark").click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.locator("#reservations > div")).toHaveCSS("opacity","1");

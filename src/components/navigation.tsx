@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 const links = [
@@ -89,23 +89,4 @@ export function Header() {
   </>;
 }
 
-export function Booking() {
-  const [summary, setSummary] = useState("");
-  return <dialog id="booking" data-lenis-prevent aria-labelledby="booking-title" onClose={() => setSummary("")}>
-    <form method="dialog"><button aria-label="Close reservation"><X /></button></form>
-    <p className="label">Reservation demo</p>
-    <h2 id="booking-title">Your <em>evening</em></h2>
-    <p>This preview does not book a table or save your details.</p>
-    <form className="grid gap-5 mt-7" onChange={() => setSummary("")} onSubmit={event => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      setSummary(`Sample seating for ${data.get("party")} on ${data.get("day")} at ${data.get("time")}.`);
-    }}>
-      <label>Guests<select name="party" defaultValue="2">{[1,2,3,4,5,6].map(n => <option key={n}>{n}</option>)}</select></label>
-      <label>Evening<select name="day">{["Tuesday","Wednesday","Thursday","Friday","Saturday"].map(day => <option key={day}>{day}</option>)}</select></label>
-      <label>Time in Chicago<select name="time">{["5:30 PM","6:30 PM","7:30 PM","8:30 PM"].map(time => <option key={time}>{time}</option>)}</select></label>
-      <button className="action">Preview reservation</button>
-      <output>{summary}</output>
-    </form>
-  </dialog>;
-}
+export { Booking } from "./booking";

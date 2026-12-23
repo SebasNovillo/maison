@@ -1,3 +1,4 @@
+import { previewReservation } from "./preview-reservation";
 import { test, expect, type Page } from "@playwright/test";
 
 const base = process.env.MAISON_URL ?? "http://127.0.0.1:3000";
@@ -38,8 +39,7 @@ async function destination(page:Page, path:string) {
 
 async function booking(page:Page) {
   await expect(page.locator("#booking")).toBeVisible();
-  await page.getByRole("button",{name:"Preview reservation"}).click();
-  await expect(page.locator("output")).toContainText("Sample seating");
+  await previewReservation(page);
   await page.keyboard.press("Escape");
   await expect(page.locator("#booking")).toBeHidden();
   await expect(page.locator("html")).not.toHaveCSS("overflow",/hidden|clip/);

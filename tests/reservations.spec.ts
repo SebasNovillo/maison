@@ -1,3 +1,4 @@
+import { previewReservation } from "./preview-reservation";
 import { test, expect } from "@playwright/test";
 
 const base = process.env.MAISON_URL ?? "http://127.0.0.1:3000";
@@ -81,8 +82,7 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
         await expect(page.locator("html")).toHaveCSS("overflow",/hidden|clip/);
         if (activation === "pointer") {
           await page.screenshot({path:"artifacts/dinner-modal-"+width+".png"});
-          await dialog.getByRole("button",{name:"Preview reservation"}).click();
-          await expect(dialog.locator("output")).toContainText("Sample seating");
+          await previewReservation(page);
           await dialog.getByRole("button",{name:"Close reservation"}).click();
         } else await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
