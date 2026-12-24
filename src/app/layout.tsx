@@ -1,4 +1,5 @@
-import { Booking, Header, Links, Wordmark } from "../components/navigation";
+import { Booking, Header, Links, Reserve, Wordmark } from "../components/navigation";
+import { BackToTop } from "../components/footer";
 import { SmoothScroll } from "../components/choreography";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "lenis/dist/lenis.css";
@@ -21,12 +22,36 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {children}
       <footer>
         <div className="foot-grid">
-          <div><Wordmark /><p>Chicago, Illinois</p></div>
-          <nav aria-label="Footer"><Links /></nav>
-          <div><p className="label">Dinner service</p>Tuesday – Saturday<br />5:30 pm – 10:00 pm</div>
-          <div><p className="label">Social</p><span>Instagram · Coming soon</span><br /><span>Facebook · Coming soon</span></div>
+          <div className="foot-brand">
+            <Wordmark />
+            <p>Contemporary French Dining<br />Chicago, Illinois</p>
+            <p><em>Where tradition meets artistry.</em></p>
+          </div>
+          <nav aria-label="Explore">
+            <p className="label">Explore</p>
+            <Links mobile />
+          </nav>
+          <div className="foot-service">
+            <p className="label">Dinner service</p>
+            <p>Tuesday – Saturday<br />5:30 PM – 10:00 PM</p>
+            <p>Chicago, Illinois</p>
+          </div>
+          <div className="foot-social">
+            <p className="label">Reservations &amp; social</p>
+            <Reserve />
+            <noscript><p>Enable JavaScript to preview a reservation.</p></noscript>
+            <p>Instagram <span>— Coming soon</span></p>
+            <p>Facebook <span>— Coming soon</span></p>
+          </div>
         </div>
-        <div className="credits"><span>© {new Date().getFullYear()} Maison</span>Fictional restaurant · Portfolio project</div>
+        <svg className="foot-signature" viewBox="0 0 1200 190" aria-hidden="true">
+          <text x="3" y="171" textLength="1194" lengthAdjust="spacing">MAISON</text>
+        </svg>
+        <div className="credits">
+          <span>© {new Date().getFullYear()} Maison</span>
+          <span>Fictional restaurant · Portfolio project.</span>
+          <BackToTop />
+        </div>
       </footer>
       <Booking />
       <SmoothScroll />

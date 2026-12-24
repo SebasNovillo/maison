@@ -49,7 +49,7 @@ test("Desktop link order, underline, active route, wordmark and carousel re-entr
   await page.goto(base);
   const links = page.locator("header > nav a");
   await expect(links).toHaveText(names);
-  await expect(page.locator("footer nav a")).toHaveText(names);
+  await expect(page.locator("footer nav a")).toHaveText(["Home",...names]);
   const line = () => links.first().evaluate(el=>getComputedStyle(el,"::after").transform);
   await expect.poll(line).toContain("matrix(0,");
   await links.first().hover();
