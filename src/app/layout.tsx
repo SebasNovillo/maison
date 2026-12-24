@@ -44,9 +44,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p>Facebook <span>— Coming soon</span></p>
           </div>
         </div>
-        <svg className="foot-signature" viewBox="0 0 1200 190" aria-hidden="true">
-          <text x="3" y="171" textLength="1194" lengthAdjust="spacing">MAISON</text>
-        </svg>
         <div className="credits">
           <span>© {new Date().getFullYear()} Maison</span>
           <span>Fictional restaurant · Portfolio project.</span>

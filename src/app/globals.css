@@ -681,7 +681,7 @@ footer {
 }
 .foot-grid {
   display:grid; grid-template-columns:1.65fr .86fr 1.1fr 1fr; gap:4vw;
-  padding-block:clamp(54px,5vw,105px) clamp(42px,4.1vw,84px); border-top:var(--rule)
+  padding-block:clamp(54px,5vw,105px) clamp(32px,3vw,56px); border-top:var(--rule)
 }
 .foot-grid .label { margin-bottom:20px; letter-spacing:.2em; line-height:1.6 }
 .foot-brand .wordmark { display:inline-flex; align-items:center; min-height:44px; font-size:clamp(32px,3.2vw,64px) }
@@ -715,10 +715,6 @@ footer :focus-visible { outline:2px solid #e2cb9d; outline-offset:4px }
 .foot-social span,.credits { color:var(--color-taupe) }
 .foot-social svg,.foot-top svg { color:#dec699; transition:transform var(--ease); pointer-events:none }
 .foot-social .action:is(:hover,:focus-visible) svg { transform:translate(3px,-3px) }
-.foot-signature {
-  display:block; width:100%; height:auto; fill:#e8ddc8; pointer-events:none;
-  font:400 248px/1 var(--font-serif); margin-bottom:clamp(25px,3vw,68px)
-}
 .credits {
   display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-top:var(--rule);
   padding-block:18px 24px; font-size:clamp(12px,.86vw,16px)
@@ -737,7 +733,7 @@ footer :focus-visible { outline:2px solid #e2cb9d; outline-offset:4px }
   .foot-grid .label { margin-bottom:14px }
 }
 @media(max-width:700px) {
-  .foot-grid { grid-template-columns:1fr; gap:0; padding-block:42px 32px }
+  .foot-grid { grid-template-columns:1fr; gap:0; padding-block:42px 26px }
   .foot-grid > * + * { border-top:var(--rule); padding-top:24px; margin-top:26px }
   .foot-brand p { margin-top:10px }
   .foot-grid nav { display:grid; grid-template-columns:1fr 1fr; justify-items:start }

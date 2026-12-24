@@ -22,11 +22,6 @@ export function BackToTop() {
         scrollTrigger:{trigger:footer,start:"top 92%",once:true},
         opacity:.55, y:14, stagger:.09, duration:.72, ease:"power3.out", clearProps:"opacity,transform",
       });
-      const signature = footer.querySelector(".foot-signature");
-      gsap.from(signature, {
-        scrollTrigger:{trigger:signature,start:"top 96%",once:true},
-        opacity:.35, y:18, duration:1, ease:"power3.out", clearProps:"opacity,transform",
-      });
     });
     return ()=>media.revert();
   },{dependencies:[pathname],revertOnUpdate:true});
