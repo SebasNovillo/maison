@@ -363,6 +363,10 @@ dialog::backdrop { background:#100e0bcc }
   .count i { flex:1 }
   .scene > div:first-child img { object-position:52% center }
 }
+@media (359px < width < 386px) and (prefers-reduced-motion:no-preference) {
+  /* Reserve half the Scroll target (21px), an 8px gap and the 142px control row. */
+  .controls { right:calc(50% - 171px) }
+}
 @media(max-width:359px) {
   .outline-action { display:none }
   .toggle { grid-column:3 }

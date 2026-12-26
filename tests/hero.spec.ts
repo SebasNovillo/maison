@@ -101,6 +101,19 @@ test("Header appearance, scroll indicator and reservations", async ({page}) => {
 
 test.describe("Touch navigation",()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true});
+  test("Scroll's right edge scrolls to Our Story without pausing playback",async ({page})=>{
+    await page.setViewportSize({width:360,height:740});
+    await start(page);
+    const scroll = await page.locator(".scroll").boundingBox();
+    const playback = await page.getByLabel("Pause slideshow").boundingBox();
+    if (!scroll || !playback) throw new Error("Hero controls must be visible");
+    const right = scroll.x + scroll.width;
+    expect(right).toBeLessThan(playback.x);
+    await page.touchscreen.tap(right - 2,scroll.y + scroll.height / 2);
+    await expect.poll(()=>page.locator("#story").evaluate(el=>Math.round(el.getBoundingClientRect().top))).toBe(76);
+    await expect(page.getByLabel("Pause slideshow")).toBeVisible();
+  });
+
   test("Mobile menu hands focus to booking and restores scroll",async ({page})=>{
     await start(page);
     const trigger = page.getByLabel("Open navigation");
