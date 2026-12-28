@@ -7,11 +7,20 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+let activeLenis: Lenis | undefined;
+
+export function scrollToTop() {
+  // Lenis only cancels inertia automatically when the pathname changes.
+  activeLenis?.reset();
+  window.scrollTo({ top:0, behavior:"instant" });
+}
+
 export function SmoothScroll() {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({ anchors: true, stopInertiaOnNavigate: true, lerp: 0.13 });
+      activeLenis = lenis;
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -31,6 +40,7 @@ export function SmoothScroll() {
         document.removeEventListener("click", syncAnchor, true);
         lock.disconnect();
         gsap.ticker.remove(tick);
+        activeLenis = undefined;
         lenis.destroy();
       };
     });

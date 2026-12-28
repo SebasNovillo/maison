@@ -45,6 +45,18 @@ async function booking(page:Page) {
   await expect(page.locator("html")).not.toHaveCSS("overflow",/hidden|clip/);
 }
 
+test("The Maison wordmark interrupts an active Hero scroll",async ({page})=>{
+  await page.goto(base);
+  const root = page.locator("html");
+  await expect(root).toHaveClass(/\blenis\b/);
+  await page.locator(".scroll").click();
+  await page.waitForFunction(()=>scrollY > 0 && document.documentElement.classList.contains("lenis-scrolling"));
+  await page.locator("header .wordmark").click();
+  await expect(root).not.toHaveClass(/lenis-scrolling/);
+  await expect(page).toHaveURL(base+"/");
+  expect(await page.evaluate(()=>scrollY)).toBe(0);
+});
+
 test("Desktop link order, underline, active route, wordmark and carousel re-entry",async ({page})=>{
   await page.goto(base);
   const links = page.locator("header > nav a");

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { scrollToTop } from "./choreography";
 
 const links = [
   ["Our Story", "/about"], ["The Experience", "/experience"],
@@ -14,7 +15,7 @@ const mobileLinks = [["Home", "/"], ...links];
 
 // A link to the current page can retain the previous scroll position.
 function returnToTop() {
-  if (window.location.pathname === "/") window.scrollTo({ top:0, behavior:"instant" });
+  if (window.location.pathname === "/") scrollToTop();
 }
 
 export function Wordmark() {
