@@ -11,7 +11,15 @@ async function openPreview(page:Page) {
   return trigger;
 }
 
-for (const [width,height] of [[375,812],[390,844],[768,1024],[1280,560],[1440,900],[1920,1080]]) {
+function luminance(rgb:string) {
+  const [r,g,b] = rgb.match(/\d+/g)!.map(channel=>{
+    const value = Number(channel)/255;
+    return value <= 0.04045 ? value/12.92 : ((value+0.055)/1.055)**2.4;
+  });
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+
+for (const [width,height] of [[360,740],[375,812],[390,844],[768,1024],[1280,560],[1440,900],[1920,1080]]) {
   test.describe("Reservation at "+width,()=>{
     const touch = width<=768;
     test.use({viewport:{width,height},hasTouch:touch,timezoneId:"Asia/Tokyo",reducedMotion:width===375 ? "reduce":"no-preference"});
@@ -25,6 +33,16 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1280,560],[1440,90
       const shot = async (name:string)=>{
         await page.mouse.move(0,0);
         await expect(modal.locator(".booking-content")).toHaveCSS("opacity","1");
+        if (name !== "confirmed") {
+          const background = await modal.evaluate(el=>getComputedStyle(el).backgroundColor);
+          const colors = await modal.locator(".booking-progress :is(li,span)").evaluateAll(nodes=>
+            nodes.map(el=>getComputedStyle(el).color));
+          expect(colors).toHaveLength(6);
+          for (const color of colors) {
+            const ratio = (luminance(background)+0.05)/(luminance(color)+0.05);
+            expect(ratio, name+" progress "+color+" on "+background).toBeGreaterThanOrEqual(4.6);
+          }
+        }
         expect(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
         expect(await modal.locator(".booking-panel").evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
         await page.screenshot({path:"artifacts/booking-"+width+"-"+name+".png",animations:"disabled"});

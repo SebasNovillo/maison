@@ -604,7 +604,7 @@ dialog::backdrop { background:#100e0bcc }
 .booking-content { display:flex; flex-direction:column; flex:1 0 auto }
 #booking-title { font-size:clamp(44px,4vw,62px); margin:8px 0 22px; outline:none }
 .booking-progress { display:flex; margin-bottom:24px; font-size:13px; gap:12px }
-.booking-progress li { display:flex; align-items:center; gap:8px; color:#756e62 }
+.booking-progress li { display:flex; align-items:center; gap:8px; color:#736c60 }
 .booking-progress li:not(:last-child) { flex:1 }
 .booking-progress span { font-size:11px; letter-spacing:.08em }
 .booking-progress li[aria-current] { color:var(--color-ink); font-weight:700 }
