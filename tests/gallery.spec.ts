@@ -3,7 +3,19 @@ import { test, expect } from "@playwright/test";
 const base = process.env.MAISON_URL ?? "http://127.0.0.1:3000";
 const captions = ["Afternoon light","At the pass","The finishing touch","From the cellar","Set for the evening","After dusk"];
 
-for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,1080]]) {
+test("Gallery button names include the action and complete numbered caption", async ({page}) => {
+  await page.goto(base);
+  const buttons = page.locator(".gallery-track button");
+  await expect(buttons).toHaveCount(captions.length);
+  for (const [index, title] of captions.entries()) {
+    const button = buttons.nth(index);
+    const caption = String(index+1).padStart(2,"0")+" "+title;
+    await expect(button.locator(".gallery-caption")).toHaveText(caption);
+    await expect(button).toHaveAccessibleName("Enlarge "+caption);
+  }
+});
+
+for (const [width,height] of [[360,740],[375,812],[390,844],[768,1024],[1440,900],[1920,1080]]) {
   test.describe("Gallery at "+width, () => {
     const touch = width <= 768;
     test.use({ viewport:{width,height}, hasTouch:touch, reducedMotion:width === 375 ? "reduce" : "no-preference" });

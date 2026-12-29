@@ -116,7 +116,7 @@ export function Gallery() {
       <div className="gallery-track">
         {photos.map((item,i) => <div key={item.id} className={item.orientation}
           role="group" aria-roledescription="slide" aria-label={item.number+" of "+photos.length}>
-          <button aria-label={"Enlarge "+item.caption} aria-haspopup="dialog" aria-current={index === i ? "true" : undefined}
+          <button aria-label={`Enlarge ${item.number} ${item.caption}`} aria-haspopup="dialog" aria-current={index === i ? "true" : undefined}
             onClick={event => {
               event.currentTarget.focus({preventScroll:true});
               api?.scrollTo(i, true);
@@ -129,7 +129,7 @@ export function Gallery() {
                 style={{objectPosition:item.position}} />
               <Maximize2 size={18} aria-hidden />
             </span>
-            <span className="gallery-caption"><span className="label">{item.number}</span>{item.caption}</span>
+            <span className="gallery-caption"><span className="label">{item.number}</span> {item.caption}</span>
           </button>
         </div>)}
       </div>
