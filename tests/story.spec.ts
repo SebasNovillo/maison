@@ -48,7 +48,7 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
         await page.keyboard.press("Enter");
       } else await link.click();
       await expect(page).toHaveURL(base+"/about");
-      await expect(page.locator("main h1")).toHaveText("Our Story");
+      await expect(page.locator("main h1")).toHaveText("A Story Told Through Taste.");
       await page.goBack();
       await expect(page).toHaveURL(/\/(#story)?$/);
       await expect(section).toBeVisible();

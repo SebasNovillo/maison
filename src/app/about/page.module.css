@@ -1,0 +1,40 @@
+.story > section {
+  padding: var(--space) var(--edge);
+}
+
+.story > section:nth-child(odd) {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+.story > section:first-child {
+  padding-top: calc(var(--bar) + var(--space));
+}
+
+.story :is(h1, h2) {
+  margin: 0;
+  max-width: 23ch;
+  font: 400 clamp(36px, 5vw, 88px)/1.06 var(--font-serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.story h1 {
+  font-size: clamp(48px, 7vw, 120px);
+  max-width: 16ch;
+}
+
+.story p {
+  margin-bottom: 20px;
+  color: var(--color-walnut);
+}
+
+.story > section:nth-child(odd) p {
+  color: var(--color-gold);
+}
+
+.story ol {
+  list-style: decimal-leading-zero inside;
+  margin-top: 24px;
+  line-height: 2;
+}

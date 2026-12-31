@@ -22,9 +22,9 @@ async function destination(page:Page, path:string) {
   const home = path === "/";
   const name = home ? "Maison" : names[routes.indexOf(path)];
   await expect(page).toHaveURL(base+path);
-  await expect(page.locator("main h1")).toHaveText(name);
+  await expect(page.locator("main h1")).toHaveText(path==="/about" ? "A Story Told Through Taste." : name);
   await expect(page.locator("main h1")).toBeVisible();
-  await expect(page).toHaveTitle(new RegExp(home ? "^Maison" : "^"+name+" — Maison"));
+  await expect(page).toHaveTitle(path==="/about" ? "Our Story | Maison" : new RegExp(home ? "^Maison" : "^"+name+" — Maison"));
   await expect(page.locator("header")).toHaveCount(1);
   await expect(page.locator("footer")).toHaveCount(1);
   await expect(page.locator("#booking")).toHaveCount(1);
@@ -44,6 +44,32 @@ async function booking(page:Page) {
   await expect(page.locator("#booking")).toBeHidden();
   await expect(page.locator("html")).not.toHaveCSS("overflow",/hidden|clip/);
 }
+
+test("Our Story has seven named sections in narrative order at every layout width",async ({page})=>{
+  await page.goto(base+"/about");
+  const main = page.getByRole("main");
+  await expect(main).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  const sections = main.getByRole("region");
+  await expect(sections).toHaveCount(7);
+  await expect(sections.getByRole("heading")).toHaveText([
+    "A Story Told Through Taste.",
+    "Every great table begins with a story.",
+    "Simplicity is not the absence of complexity. It is its refinement.",
+    "The People Behind Maison",
+    "The Art of Simplicity",
+    "Rooted in Chicago. Inspired by the world.",
+    "The story continues at the table.",
+  ]);
+  await expect(sections.nth(4).getByRole("listitem")).toHaveText([
+    "The Ingredient.", "The Technique.", "The Detail.", "The Plate.",
+  ]);
+  await page.evaluate(()=>document.fonts.ready);
+  for (const width of [320,360,390,768,1024,1440,1920]) {
+    await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  }
+});
 
 test("The Maison wordmark interrupts an active Hero scroll",async ({page})=>{
   await page.goto(base);
@@ -99,6 +125,7 @@ test("Exploration links, footer and browser history", async ({page})=>{
   await page.goto(base);
   await page.locator("#story .text-link").click();
   await destination(page,"/about");
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   await page.locator('footer a[href="/gallery"]').click();
   await destination(page,"/gallery");
   await page.goBack();

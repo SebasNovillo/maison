@@ -88,7 +88,8 @@ for (const [width,height] of [[375,812],[390,844],[768,1024],[1440,900],[1920,10
         if (touch) await link.tap();
         else await link.click();
         await expect(page).toHaveURL(base+route);
-        await expect(page.locator("main h1")).toHaveText(route==="/" ? "Maison" : labels[index]);
+        const heading = route==="/about" ? "A Story Told Through Taste." : labels[index];
+        await expect(page.locator("main h1")).toHaveText(route==="/" ? "Maison" : heading);
         await expect(link).toHaveAttribute("aria-current","page");
         if (route==="/about") {
           await top.click();
@@ -114,7 +115,7 @@ test("Static footer works without JavaScript",async({browser})=>{
     await footer.locator(".foot-top").click();
     await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
     await footer.locator('a[href="/about"]').click();
-    await expect(page.locator("main h1")).toHaveText("Our Story");
+    await expect(page.locator("main h1")).toHaveText("A Story Told Through Taste.");
   } finally {
     await page.close();
   }
