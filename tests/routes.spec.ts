@@ -71,6 +71,44 @@ test("Our Story has seven named sections in narrative order at every layout widt
   }
 });
 
+for (const mobile of [false,true]) {
+  test.describe(mobile ? "Story Hero on mobile" : "Story Hero on desktop",()=>{
+    test.use({
+      viewport:mobile ? {width:360,height:740} : {width:1440,height:900},
+      reducedMotion:mobile ? "reduce" : "no-preference",
+      hasTouch:mobile,
+    });
+
+    test("Discover reaches The Beginning below the header",async ({page})=>{
+      await page.goto(base+"/about");
+      const hero = page.getByRole("region",{name:"A Story Told Through Taste."});
+      const link = hero.getByRole("link",{name:"Discover Our Story"});
+      const image = hero.locator("img");
+      await image.evaluate((el:HTMLImageElement)=>el.decode());
+      await expect(hero).toHaveCSS("height",mobile ? "740px" : "900px");
+      await expect(hero).toContainText("Every detail carries a purpose. Every plate tells a story.");
+      await expect(link).toBeInViewport({ratio:1});
+      await expect(link).toHaveCSS("opacity","1");
+      if (mobile) {
+        await expect(image).toHaveCSS("transform","none");
+        await link.tap();
+      } else {
+        await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+        await link.focus();
+        await link.press("Enter");
+      }
+      await expect.poll(()=>page.evaluate(()=>Math.round(
+        document.querySelector("#the-beginning")!.getBoundingClientRect().top -
+        document.querySelector("header")!.getBoundingClientRect().bottom
+      ))).toBe(0);
+      if (mobile) await expect(image.locator("..")).toHaveCSS("transform","none");
+      else await expect.poll(()=>image.evaluate(el=>
+        new DOMMatrix(getComputedStyle(el.parentElement!).transform).m42
+      )).toBeGreaterThan(0);
+    });
+  });
+}
+
 test("The Maison wordmark interrupts an active Hero scroll",async ({page})=>{
   await page.goto(base);
   const root = page.locator("html");

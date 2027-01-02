@@ -1,0 +1,129 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --shadow: #110e0b;
+}
+
+.photo {
+  position: absolute;
+  z-index: -2;
+  inset: -7% -5% 0 25%;
+}
+
+.photo img {
+  object-position: 50% 32%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--shadow) 25%, #110e0bc9 38%, #110e0b80 53%, transparent 73%),
+    linear-gradient(0deg, #100b08a8, transparent 35%, transparent 76%, #100b0859);
+}
+
+.intro {
+  min-height: 100svh;
+  padding: 100px 7.5vw clamp(24px, 5svh, 64px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: start;
+  align-items: center;
+  row-gap: 32px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #e2cb9d;
+  letter-spacing: .24em;
+  margin-bottom: clamp(24px, 2.4vw, 44px);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.hero h1 {
+  font: 400 min(8.1vw, 16svh)/.98 var(--font-serif);
+  letter-spacing: -.045em;
+}
+
+.hero h1 > span {
+  display: block;
+  overflow: hidden;
+  padding: .12em .12em .23em;
+  margin: -.12em -.12em -.23em;
+}
+
+.hero h1 span > span {
+  display: block;
+}
+
+.copy {
+  margin-top: clamp(28px, 3vw, 52px);
+  font-size: clamp(15px, 1.13vw, 20px);
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  letter-spacing: .2em;
+}
+
+.discover svg {
+  color: #e2cb9d;
+  transition: transform var(--ease);
+}
+
+.discover:focus-visible {
+  opacity: 1 !important;
+  outline-color: var(--color-ivory);
+}
+
+@media (hover: hover) {
+  .discover:hover svg { transform: translateY(4px) }
+}
+
+@media (max-width: 959px) and (orientation: portrait) {
+  .photo { inset: 0 0 25% }
+  .photo img { object-position: 50% 44% }
+  .hero::before {
+    background: linear-gradient(0deg, var(--shadow) 25%, #110e0bea 39%, #110e0bb3 52%, transparent 72%);
+  }
+  .intro {
+    align-items: end;
+    padding: 45svh 7vw max(20px, env(safe-area-inset-bottom));
+    row-gap: clamp(28px, 5svh, 60px);
+  }
+  .hero h1 { font-size: min(13.6vw, 10svh) }
+  .copy { max-width: 31ch; margin-top: 22px }
+}
+
+@media (max-width: 700px) {
+  .eyebrow, .discover { font-size: 10px }
+  .eyebrow { gap: 12px; margin-bottom: 20px }
+  .eyebrow::before { width: 32px }
+  .copy { font-size: 14px; max-width: 30ch }
+}
+
+/* Release the text automatically if hydration or animation setup never runs. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .intro:not(:focus-within) { animation: fallback .25s 1s backwards }
+}
+
+@keyframes fallback {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
